@@ -195,3 +195,67 @@ int main()
         solve();
     }
 }
+-------------------------------------------------------------------------------------------------------------------------------------------------------
+#include <bits/stdc++.h>
+using namespace std;
+
+#define ll long long int
+
+bool check(int mid,vector<ll>&v,ll n)
+{
+    int count=0;
+    for (int i=0;i<3;i++)
+    {
+        if(count>=n)
+        {
+            return true;
+        }
+        ll start=v[count];
+        while(count<n && v[count]-start<=2*mid)
+        {
+            count++;
+        }
+
+    }
+    if (count==n)
+    {
+        return true;
+    }
+    return false;
+}
+
+ll bs(vector<ll>&v,ll n){
+	ll l=0,r=1e9;
+	while(l<r){	
+		ll mid=l+((r-l)/2);
+		if((check(mid,v,n)))
+        r=mid;
+		else 
+        l=mid+1;
+	}
+	return l;
+}
+
+void solve()
+{
+    ll n;
+    cin >>n;
+    vector<ll>v(n);
+    for (int i=0;i<n;i++)
+    {
+        cin >>v[i];
+    }
+    sort(v.begin(),v.end());
+    cout <<bs(v,n)<<endl;
+
+}
+
+int main() 
+{
+   ll t;
+   cin >>t;
+   while(t--)
+   {
+    solve();
+   }
+}
