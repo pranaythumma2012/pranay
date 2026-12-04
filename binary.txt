@@ -322,3 +322,196 @@ int main()
         cout.flush();
     }
 }
+--------------------------------------------------------------
+#include <bits/stdc++.h>
+// q
+using namespace std;
+#define ll unsigned long long int
+bool check (ll mid,ll n,ll h,vector<ll>&a,vector<ll>&c)
+{
+    ll cnt=0;
+    for(ll i=0;i<n;i++){
+        if((mid)% (c[i])==0)
+            cnt=cnt+(((mid/c[i]))*a[i]);
+        else
+            cnt=cnt+(((mid/c[i])+1)*a[i]);
+    }
+        return (cnt>=h);
+}
+ll bs(ll n,ll h,vector<ll>&a,vector<ll>&c)
+{
+    ll l=1;ll r=4e10;
+    while(l<r){
+        ll mid=l+((r-l)/2);
+        if(check(mid,n,h,a,c))
+            r=mid;
+        else
+            l=mid+1;
+    }
+    return l;
+}
+void solve()
+{
+    ll h,n;
+    cin>>h>>n;
+    vector<ll>a(n);
+    vector<ll>c(n);
+    for(ll i=0;i<n;i++)
+        cin>>a[i];
+    for(ll i=0;i<n;i++)
+        cin>>c[i];
+    cout<< bs(n,h,a,c)<<endl;
+}
+int main()
+{
+    int t;
+    cin>>t;
+    while(t--)
+    {
+        solve();
+    }
+}
+--------------------------------------------------------------
+//h
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int
+bool check(ll x, vector<ll>&v, ll h, ll n)
+{
+    if(x == n+1)
+    return true;
+    vector<ll>o(x);
+    for(ll i=0;i<x;i++)
+    {
+        o[i]=v[i];
+    }
+    sort(o.begin(),o.end(),greater<ll>());
+    ll k=0;
+    for(ll i=0;i<x;i+=2){
+        k+=o[i];
+    }
+    return (k<=h);
+    
+}
+ll bs(vector<ll>&v, ll h, ll n)
+{
+    ll l=0,r=n+1;
+    while(l<r){
+        ll mid = l + (r-l)/2;
+
+        if(!check(mid,v,h,n))
+            r=mid;
+        else
+            l=mid+1;
+    }
+    return l-1;
+}
+void solve()
+{
+    ll n,h;
+    cin >> n >> h;
+    vector<ll>v(n);
+    for(ll i=0;i<n;i++)
+    cin >> v[i];
+    ll ans = bs(v,h,n);
+    cout << ans << endl;
+}
+int main()
+{
+    ll t=1;
+    while(t--)
+    {
+        solve();
+    }   
+}
+--------------------------------------------------------------
+//r
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int 
+#define d double
+bool check(d mid,ll n,ll l,vector<ll>&a)
+{
+    d pos1=0.0,t1=mid,speed1=1.0;
+    for (int i = 0; i < n; i++)
+    {
+        d dist=a[i]-pos1;
+        d need=dist/speed1;
+        if(t1>=need)
+        {
+            t1-=need;
+            pos1=a[i];
+            speed1+=1.0;
+        }
+    else
+        {
+            pos1+=t1*speed1;
+            t1=0.0;
+            break;
+        }
+    }
+    if(t1>0.0)
+    {
+        pos1+=t1*speed1;
+    }
+    d pos2 = l, t2=mid, speed2=1.0;
+    for (int i=n-1;i>=0; i--)
+    {
+        d dist=pos2-a[i];
+        d need=dist /speed2;
+        if(t2>=need)
+        {
+            t2-=need;
+            pos2=a[i];
+            speed2+=1.0;
+        }
+    else
+        {
+            pos2-=t2*speed2;
+            t2=0.0;
+            break;
+        }
+    }
+    if(t2>0.0)
+    {
+        pos2-=t2*speed2;
+    }
+    return(pos1>=pos2);
+}
+d bs(ll n,ll L,vector<ll>&a)
+{
+    d l=0.0,r=L;
+    for (int i = 0; i < 100; i++)
+    {
+        d mid=l+(r-l)/2;
+        if(check(mid,n,L,a))
+        {
+            r=mid;
+        }
+    else
+        {
+            l=mid;
+        }
+    }
+    return l;
+}
+void solve()
+{
+	
+        ll n, L;
+        cin >> n >> L;
+        vector<ll> a(n);
+        for (int i = 0; i < n; i++) 
+            cin>>a[i];
+            cout<<fixed<<setprecision(15)<<bs(n,L,a)<<endl;
+}
+int main()
+{
+    ll t;
+    cin>>t;
+    while(t--)
+    {
+    	solve();
+    }
+}
+--------------------------------------------------------------
